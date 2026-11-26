@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HERTZ LED LOOP STUDIO</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;800&amp;family=Audiowide&amp;family=Bebas+Neue&amp;family=Anton&amp;family=Bungee&amp;family=Monoton&amp;family=Pacifico&amp;family=Lobster&amp;family=Permanent+Marker&amp;family=Press+Start+2P&amp;family=Righteous&amp;family=Cinzel:wght@400;800&amp;family=Playfair+Display:wght@400;800&amp;family=Montserrat:wght@400;800&amp;family=Oswald:wght@400;700&amp;family=Rubik+Glitch&amp;family=Creepster&amp;family=Metal+Mania&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;800&amp;family=Audiowide&amp;family=Bebas+Neue&amp;family=Anton&amp;family=Bungee&amp;family=Monoton&amp;family=Pacifico&amp;family=Lobster&amp;family=Permanent+Marker&amp;family=Press+Start+2P&amp;family=Righteous&amp;family=Cinzel:wght@400;800&amp;family=Playfair+Display:wght@400;800&amp;family=Montserrat:wght@400;800&amp;family=Oswald:wght@400;700&amp;family=Rubik+Glitch&amp;family=Creepster&amp;family=Metal+Mania&amp;display=swap">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b0b10">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,7 +13,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HERTZ Loop">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#0b0b10;--pn:#2b2b2e;--ln:#4a4a50;--tx:#eceaf5;--mu:#b6b6bc;--ac:#7c5cff}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -380,14 +380,41 @@ details.hint summary{color:#15171f}
     <details class="grp" open style="--gc:#7dd3fc;--gt:rgba(125,211,252,.2)">
       <summary><span class="gi"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></span><span>Posizione<br><span class="gs">Dove appaiono scritta e logo</span></span></summary>
       <div class="gb">
+        <div class="sub">Posizione sullo schermo</div>
         <label>Posizione di scritta e logo
           <select id="pos">
             <option value="center">Centro</option>
-            <option value="top">In alto</option>
-            <option value="bottom">In basso</option>
-            <option value="corner">Angolo in basso a destra</option>
+            <option value="tl">In alto a sinistra</option>
+            <option value="tc">In alto al centro</option>
+            <option value="tr">In alto a destra</option>
+            <option value="ml">A sinistra (al centro)</option>
+            <option value="mr">A destra (al centro)</option>
+            <option value="bl">In basso a sinistra</option>
+            <option value="bc">In basso al centro</option>
+            <option value="br">In basso a destra</option>
           </select>
         </label>
+        <label>Disposizione di logo e scritta
+          <select id="lay">
+            <option value="stack">Uno sopra l’altro (logo in alto)</option>
+            <option value="lr">Affiancati (logo a sinistra)</option>
+            <option value="rl">Affiancati (logo a destra)</option>
+          </select>
+        </label>
+        <label>Distanza tra logo e scritta <b id="gpv">3%</b><input type="range" id="gp" min="0" max="30" step="1" value="3"></label>
+        <div class="sub">Spostamento fine · Scritta</div>
+        <label>Orizzontale <b id="oTxv">0%</b><input type="range" id="oTx" min="-50" max="50" step="1" value="0"></label><label>Verticale <b id="oTyv">0%</b><input type="range" id="oTy" min="-50" max="50" step="1" value="0"></label>
+        <div class="sub">Spostamento fine · Logo</div>
+        <label>Orizzontale <b id="oLxv">0%</b><input type="range" id="oLx" min="-50" max="50" step="1" value="0"></label><label>Verticale <b id="oLyv">0%</b><input type="range" id="oLy" min="-50" max="50" step="1" value="0"></label>
+        <div class="sub">Rotazione · Scritta</div>
+        <label>Angolo fisso <b id="rtTv">0°</b><input type="range" id="rtT" min="-180" max="180" step="5" value="0"></label><label>Giri completi per loop <b id="rsTv">0</b><input type="range" id="rsT" min="-6" max="6" step="1" value="0"></label>
+        <div class="sub">Rotazione · Logo</div>
+        <label>Angolo fisso <b id="rtLv">0°</b><input type="range" id="rtL" min="-180" max="180" step="5" value="0"></label><label>Giri completi per loop <b id="rsLv">0</b><input type="range" id="rsL" min="-6" max="6" step="1" value="0"></label>
+        <div class="sub">Orbita attorno alla posizione · Scritta</div>
+        <label>Raggio <b id="orTv">0%</b><input type="range" id="orT" min="0" max="45" step="1" value="0"></label><label>Giri per loop <b id="onTv">1</b><input type="range" id="onT" min="-6" max="6" step="1" value="1"></label>
+        <div class="sub">Orbita attorno alla posizione · Logo</div>
+        <label>Raggio <b id="orLv">0%</b><input type="range" id="orL" min="0" max="45" step="1" value="0"></label><label>Giri per loop <b id="onLv">1</b><input type="range" id="onL" min="-6" max="6" step="1" value="1"></label>
+        <button class="sec" id="posrst" style="padding:6px 10px">Azzera posizione e rotazione</button>
       </div>
     </details>
     <details class="grp" open style="--gc:#fdba74;--gt:rgba(253,186,116,.2)">
@@ -2922,18 +2949,25 @@ function draw(p){
     const ts=H*$('ts').value/100,qT=p*(+$('cyT').value),qL=p*(+$('cyL').value),MT=$('mvT').value,ML=$('mvL').value;
     let lw=0,lh=0;if(logo){lh=H*$('ls').value/100;lw=lh*logo.width/logo.height;if(lw>W*.9){lw=W*.9;lh=lw*logo.height/logo.width}}
     g.font=`${$('tb').checked?800:400} ${ts}px ${$('tf').value}`;
-    const tw=t?Math.min(g.measureText(t).width,W*.9):0,gap=(t&&logo)?H*.03:0,gh=lh+gap+(t?ts:0),gw=Math.max(lw,tw),P=$('pos').value;
-    let ax=W/2,ay=H/2;
-    if(P==='top')ay=gh/2+H*.05;else if(P==='bottom')ay=H-gh/2-H*.05;else if(P==='corner'){ax=W-gw/2-H*.05;ay=H-gh/2-H*.05}
-    if(logo){const m=mot(ML,qL,ax,ay-gh/2+lh/2,lw,lh,+$('apL').value),lm=$('lm').value,XL=$('xfL').value;
-      BL=$('lbl').value;g.save();g.globalAlpha=m.al*(+$('lo').value/100);g.globalCompositeOperation=BL;g.translate(m.x,m.y);g.rotate(m.r);g.scale(m.sx,m.sy);
+    const tw=t?Math.min(g.measureText(t).width,W*.9):0,gap=(t&&logo)?H*(+$('gp').value)/100:0,LY=$('lay').value,side=LY!=='stack'&&t&&logo,
+      gh=side?Math.max(lh,ts):lh+gap+(t?ts:0),gw=side?lw+gap+tw:Math.max(lw,tw);let P=$('pos').value;P=({top:'tc',bottom:'bc',corner:'br'})[P]||P;
+    const mg=H*.05;let ax=W/2,ay=H/2;
+    if(P[0]==='t'&&P!=='tc'||P==='tc')ay=gh/2+mg;else if(P[0]==='b')ay=H-gh/2-mg;
+    if(P==='tl'||P==='ml'||P==='bl')ax=gw/2+mg;else if(P==='tr'||P==='mr'||P==='br')ax=W-gw/2-mg;
+    let lx=ax,ly=ay-gh/2+lh/2,tx2=ax,ty2=ay-gh/2+lh+gap+ts/2;
+    if(side){ly=ty2=ay;if(LY==='lr'){lx=ax-gw/2+lw/2;tx2=ax-gw/2+lw+gap+tw/2}else{tx2=ax-gw/2+tw/2;lx=ax-gw/2+tw+gap+lw/2}}
+    const pv=id=>+$(id).value,MS=Math.min(W,H),DG=Math.PI/180;
+    const adj=(pfx,x,y)=>{const a=TAU*pv('on'+pfx)*p,r=MS*pv('or'+pfx)/100;return[x+W*pv('o'+pfx+'x')/100+Math.cos(a)*r,y+H*pv('o'+pfx+'y')/100+Math.sin(a)*r]};
+    const rotA=pfx=>pv('rt'+pfx)*DG+TAU*pv('rs'+pfx)*p;
+    if(logo){const [lX,lY]=adj('L',lx,ly),m=mot(ML,qL,lX,lY,lw,lh,+$('apL').value),lm=$('lm').value,XL=$('xfL').value;
+      BL=$('lbl').value;g.save();g.globalAlpha=m.al*(+$('lo').value/100);g.globalCompositeOperation=BL;g.translate(m.x,m.y);g.rotate(m.r+rotA('L'));g.scale(m.sx,m.sy);
       if(XL==='none'){g.shadowColor=col(qL,1);g.shadowBlur=H*.03;drawLogo(g,qL,lw,lh,lm)}
       else{const pd=H*.05+Math.min(lw,lh)*.05,ec=sizeCv(EL,lw+2*pd,lh+2*pd);ec.clearRect(0,0,EL.width,EL.height);
         ec.save();ec.translate(EL.width/2,EL.height/2);ec.shadowColor=col(qL,1);ec.shadowBlur=H*.03;drawLogo(ec,qL,lw,lh,lm);ec.restore();
         drawT(XL,EL,p*(+$('xsL').value),+$('xiL').value)}
       g.restore()}
-    if(t){const m=mot(MT,qT,ax,ay-gh/2+lh+gap+ts/2,tw,ts,+$('apT').value),cm=$('cm').value,aT=+$('apT').value,XT=$('xfT').value;
-      BL='source-over';g.save();g.globalAlpha=m.al*(+$('to').value/100);g.translate(m.x,m.y);g.rotate(m.r);g.scale(m.sx,m.sy);
+    if(t){const [tX,tY]=adj('T',tx2,ty2),m=mot(MT,qT,tX,tY,tw,ts,+$('apT').value),cm=$('cm').value,aT=+$('apT').value,XT=$('xfT').value;
+      BL='source-over';g.save();g.globalAlpha=m.al*(+$('to').value/100);g.translate(m.x,m.y);g.rotate(m.r+rotA('T'));g.scale(m.sx,m.sy);
       if(XT==='none')drawText(g,t,ts,qT,MT,cm,aT);
       else{const pd=ts*(.4+.3*aT)+H*.04,ec=sizeCv(ET,tw+2*pd,ts*1.5+2*pd);ec.clearRect(0,0,ET.width,ET.height);
         ec.save();ec.translate(ET.width/2,ET.height/2);drawText(ec,t,ts,qT,MT,cm,aT);ec.restore();
@@ -2998,6 +3032,9 @@ const updBPM=()=>{const b=+$('bt').value,d=+$('dur').value,k=+$('cyc').value;$('
 const WF=/system-ui|Impact|Georgia|Orbitron|Cinzel|Playfair|Montserrat|Oswald|Courier/;
 const ldF=()=>{try{document.fonts.load(`${$('tb').checked?800:400} 40px ${$('tf').value}`,$('tx').value||'A')}catch(e){}};
 $('tf').onchange=()=>{if(!WF.test($('tf').value))$('tb').checked=false;else if(/system-ui/.test($('tf').value))$('tb').checked=true;ldF()};$('tb').onchange=ldF;$('tx').addEventListener('input',ldF);
+const POSF={gp:'%',oTx:'%',oTy:'%',oLx:'%',oLy:'%',rtT:'°',rtL:'°',orT:'%',orL:'%',rsT:'',rsL:'',onT:'',onL:''},POSD={gp:3,oTx:0,oTy:0,oLx:0,oLy:0,rtT:0,rtL:0,rsT:0,rsL:0,orT:0,orL:0,onT:1,onL:1};
+Object.keys(POSF).forEach(id=>{$(id).addEventListener('input',()=>{$(id+'v').textContent=$(id).value+POSF[id]})});
+$('posrst').onclick=()=>{Object.keys(POSD).forEach(id=>{$(id).value=POSD[id];$(id+'v').textContent=POSD[id]+POSF[id]});$('pos').value='center';$('lay').value='stack'};
 $('rfl').oninput=()=>{$('rflv').textContent=$('rfl').value+'%'};
 $('rimg').onchange=e=>{for(const f of e.target.files){const im=new Image();im.onload=()=>RIM.push(im);im.src=URL.createObjectURL(f)}e.target.value=''};
 $('rimgx').onclick=()=>{RIM.length=0};
@@ -3113,7 +3150,7 @@ $('rst').onclick=()=>{for(const id in ADJ0){$(id).value=ADJ0[id];$(id+'v').textC
 $('pal').onchange=()=>{$('cust').style.display=$('pal').value==='custom'?'grid':'none'};
 setRes(1920,1080);requestAnimationFrame(frame);
 </script>
-<script>(function(){const M={'contenuto':'#fde047','movimento':'#67e8f9','trasformazione':'#fdba74','immagine':'#86efac','trasparenza':'#f9a8d4','random: immagini e strati':'#c4b5fd'};document.querySelectorAll('.sub').forEach(e=>{const c=M[e.textContent.trim().toLowerCase()];if(c)e.style.setProperty('--sc',c)})})()</script>
+<script>(function(){const M={'contenuto':'#fde047','movimento':'#67e8f9','trasformazione':'#fdba74','immagine':'#86efac','trasparenza':'#f9a8d4','random: immagini e strati':'#c4b5fd','posizione sullo schermo':'#7dd3fc'};document.querySelectorAll('.sub').forEach(e=>{const c=M[e.textContent.trim().toLowerCase()];if(c)e.style.setProperty('--sc',c)})})()</script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
 </html>
